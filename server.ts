@@ -563,6 +563,13 @@ async function startServer() {
     }
     return null;
   }
+  app.use('/api/ai', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-gemini-api-key');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
 
   app.post('/api/ai/copilot', async (req: Request, res: Response) => {
     let activeSourceVar: 'GEMINI_API_KEY' | 'API_KEY' | undefined;
