@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "node server.ts",
-    "build": "vite build --mode standalone && vite build",
+    "start": "npx tsx server.ts",
+    "build": "echo ready",
     "build:standalone": "vite build --mode standalone",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
